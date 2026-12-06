@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-// gratis-translate — check for language switcher or hreflang tags.
+// juslintek-translate — check for language switcher or hreflang tags.
 test.describe('translate @translate', () => {
   test('language switcher element or hreflang links are present', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const hreflangs = await page.locator('link[rel="alternate"][hreflang]').count();
     const switcher = await page.locator(
-      '[class*="language-switch"], [class*="lang-switch"], [id*="language"], [class*="gratis-translate"], [data-translate]'
+      '[class*="language-switch"], [class*="lang-switch"], [id*="language"], [class*="juslintek-translate"], [data-translate]'
     ).count();
     const hasTranslate = hreflangs > 0 || switcher > 0;
     test.skip(!hasTranslate, 'No hreflang tags or language switcher found — translation feature may not be active');

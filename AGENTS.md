@@ -1,6 +1,6 @@
 # Repository guidance
 
-`gratis-suite` coordinates the Gratis WordPress plugin suite. This repository contains suite documentation, Docker Compose development setup, helper scripts, and Playwright E2E specs; plugin and theme source lives in separate `gratis-*` repositories and is mounted from sibling directories by `docker-compose.yml`.
+`juslintek-wp-plugins-suite` (workspace dir `gratis-suite` until rename) coordinates the Juslintek WordPress plugin suite. This repository contains suite documentation, Docker Compose development setup, helper scripts, and Playwright E2E specs; plugin and theme source lives in separate `juslintek-*` (transitional `gratis-*`) repositories and is mounted from sibling directories by `docker-compose.yml`.
 
 Read `RULES.md` before suite work and consult the relevant reference: `ARCHITECTURE.md`, `WP-CLI.md`, `EXPECTATIONS.md`, or `docs/STATUS.md`. Keep claims grounded in implementation; this repository does not contain the plugin source.
 

@@ -1,8 +1,8 @@
 {
-  "name": "gratis-e2e",
+  "name": "juslintek-e2e",
   "private": true,
   "version": "0.1.0",
-  "description": "Fast headless end-to-end + smoke tests for the Gratis plugin suite (Playwright).",
+  "description": "Fast headless end-to-end + smoke tests for the Juslintek plugin suite (Playwright).",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",

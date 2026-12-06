@@ -1,4 +1,4 @@
-# RULES — hard rules for the Gratis suite
+# RULES — hard rules for the Juslintek WordPress suite
 
 Non-negotiable. These encode real incidents (see `LESSONS.md`). General code-review
 rules also apply (`~/.kiro/steering/code-review-lessons.md`); shell safety
@@ -43,7 +43,7 @@ lazy/minimal authoring (`~/.kiro/steering/ponytail.md`).
     markup must be accessible.
 
 ## Testing production
-14. **E2E against production (`gratis.superglobalsdevelopment.com`) must be
+14. **E2E against production (`https://superglobalsdevelopment.com/`) must be
     NON-DESTRUCTIVE** — no data writes, no real form submissions that email, no admin
     mutations. Run destructive / admin / stateful specs against the **local** parity
     site (`http://localhost:8080`) only, with cleanup.

@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 // Target site. Default = production (read-only/non-destructive specs only).
 // Override for the local parity site:  BASE_URL=http://localhost:8080 npm test
-const BASE_URL = process.env.BASE_URL || 'https://gratis.superglobalsdevelopment.com';
+const BASE_URL = process.env.BASE_URL || 'https://superglobalsdevelopment.com';
 
 export default defineConfig({
   testDir: './specs',

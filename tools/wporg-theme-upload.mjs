@@ -2,20 +2,20 @@
 /**
  * WordPress.org Theme Directory upload helper (Ticket #301616).
  *
- * Verifies `/Volumes/Projects/gratis/dist/gratis-theme-1.0.2.zip` (PK\x03\x04
- * header, < 10 MB, top-level `gratis/` slug directory) and inspects
+ * Verifies the Juslintek theme ZIP (PK\x03\x04 header, < 10 MB, top-level
+ * `juslintek/` slug directory) and inspects
  * `https://wordpress.org/themes/upload/` through an already-authenticated
  * `playwright-cli` browser session (`-s=directadmin`). Stops immediately with
  * exit code 2 without touching anything if the browser session is closed or if
  * a login, 2FA, CAPTCHA, or anti-bot challenge is present.
  *
  * Usage:
- *   node gratis-suite/tools/wporg-theme-upload.mjs --status [--json]
- *   node gratis-suite/tools/wporg-theme-upload.mjs --upload [--dry-run] [--zip=<path>] [--json]
+ *   node tools/wporg-theme-upload.mjs --status [--json]
+ *   node tools/wporg-theme-upload.mjs --upload [--dry-run] [--zip=<path>] [--json]
  *
  * Options:
  *   --session=<name>   playwright-cli session name (default: directadmin)
- *   --zip=<path>       path to theme ZIP (default: dist/gratis-theme-1.0.2.zip)
+ *   --zip=<path>       path to theme ZIP (default: latest dist/juslintek-theme-*.zip)
  *   --no-reload        inspect the existing WordPress.org tab without reloading
  *   --dry-run          verify ZIP and live upload form without submitting
  *   --json             emit machine-readable JSON output
@@ -36,9 +36,21 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const SUITE_DIR = path.resolve(__dirname, '..');
 const WORKSPACE_DIR = path.resolve(SUITE_DIR, '..');
-const DEFAULT_ZIP_PATH = path.join(WORKSPACE_DIR, 'dist', 'gratis-theme-1.0.2.zip');
+const DIST_DIR = path.join(WORKSPACE_DIR, 'dist');
+const DEFAULT_ZIP_PATH = (() => {
+  if (fs.existsSync(DIST_DIR)) {
+    const candidates = fs.readdirSync(DIST_DIR)
+      .filter((f) => /^juslintek-theme-.*\.zip$/.test(f))
+      .sort()
+      .reverse();
+    if (candidates.length) {
+      return path.join(DIST_DIR, candidates[0]);
+    }
+  }
+  return path.join(DIST_DIR, 'juslintek-theme-1.0.3.zip');
+})();
 const WPORG_THEME_UPLOAD_URL = 'https://wordpress.org/themes/upload/';
-const EXPECTED_SLUG = 'gratis';
+const EXPECTED_SLUG = 'juslintek';
 
 class SessionUnavailableError extends Error {
   constructor(message) {

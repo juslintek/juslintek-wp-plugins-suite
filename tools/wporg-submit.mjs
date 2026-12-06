@@ -4,7 +4,7 @@
  *
  * Uses an already-authenticated `playwright-cli` browser session (default:
  * `-s=directadmin`) to inspect https://wordpress.org/plugins/developers/add/
- * and automate single-slot submissions from `gratis-suite/docs/wporg-queue.json`
+ * and automate single-slot submissions from `docs/wporg-queue.json`
  * without ever bypassing WordPress.org's 1-pending-plugin limit, login, 2FA,
  * or anti-bot checks.
  *

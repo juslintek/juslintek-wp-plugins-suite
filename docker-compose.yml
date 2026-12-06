@@ -1,4 +1,5 @@
-# Gratis local dev — FrankenPHP + SQLite (parity with production gratis.superglobalsdevelopment.com)
+# Juslintek local dev — FrankenPHP + SQLite (parity with production superglobalsdevelopment.com)
+# Note: volume mounts remain ../gratis-* until bin/rename-workspace-dirs.sh executes the batch mv.
 # Previous Apache+MariaDB stack backed up as docker-compose.apache.yml.bak
 services:
   wordpress:
@@ -7,7 +8,7 @@ services:
       dockerfile: Dockerfile.franken
       args:
         PHP_VERSION: ${PHP_VERSION:-8.6}
-    image: gratis-franken:local
+    image: juslintek-franken:local
     ports:
       - "${PORT:-8080}:80"
     environment:
@@ -16,41 +17,41 @@ services:
     volumes:
       - wp_db:/app/public/wp-content/database
       - wp_uploads:/app/public/wp-content/uploads
-      - ../gratis-theme:/app/public/wp-content/themes/gratis-theme
-      - ../gratis-access/:/app/public/wp-content/plugins/gratis-access
-      - ../gratis-affiliate/:/app/public/wp-content/plugins/gratis-affiliate
-      - ../gratis-ai/:/app/public/wp-content/plugins/gratis-ai
-      - ../gratis-analytics/:/app/public/wp-content/plugins/gratis-analytics
-      - ../gratis-automation/:/app/public/wp-content/plugins/gratis-automation
-      - ../gratis-backup/:/app/public/wp-content/plugins/gratis-backup
-      - ../gratis-booking/:/app/public/wp-content/plugins/gratis-booking
-      - ../gratis-builder/:/app/public/wp-content/plugins/gratis-builder
-      - ../gratis-cache/:/app/public/wp-content/plugins/gratis-cache
-      - ../gratis-cdn/:/app/public/wp-content/plugins/gratis-cdn
-      - ../gratis-commerce/:/app/public/wp-content/plugins/gratis-commerce
-      - ../gratis-community/:/app/public/wp-content/plugins/gratis-community
-      - ../gratis-comply/:/app/public/wp-content/plugins/gratis-comply
-      - ../gratis-crm/:/app/public/wp-content/plugins/gratis-crm
-      - ../gratis-db/:/app/public/wp-content/plugins/gratis-db
-      - ../gratis-devtools/:/app/public/wp-content/plugins/gratis-devtools
-      - ../gratis-docs/:/app/public/wp-content/plugins/gratis-docs
-      - ../gratis-events/:/app/public/wp-content/plugins/gratis-events
-      - ../gratis-fleet/:/app/public/wp-content/plugins/gratis-fleet
-      - ../gratis-forms/:/app/public/wp-content/plugins/gratis-forms
-      - ../gratis-installer/:/app/public/wp-content/plugins/gratis-installer
-      - ../gratis-invoice/:/app/public/wp-content/plugins/gratis-invoice
-      - ../gratis-learn/:/app/public/wp-content/plugins/gratis-learn
-      - ../gratis-mail/:/app/public/wp-content/plugins/gratis-mail
-      - ../gratis-media/:/app/public/wp-content/plugins/gratis-media
-      - ../gratis-notify/:/app/public/wp-content/plugins/gratis-notify
-      - ../gratis-popup/:/app/public/wp-content/plugins/gratis-popup
-      - ../gratis-project/:/app/public/wp-content/plugins/gratis-project
-      - ../gratis-reviews/:/app/public/wp-content/plugins/gratis-reviews
-      - ../gratis-security/:/app/public/wp-content/plugins/gratis-security
-      - ../gratis-seo/:/app/public/wp-content/plugins/gratis-seo
-      - ../gratis-social/:/app/public/wp-content/plugins/gratis-social
-      - ../gratis-tables/:/app/public/wp-content/plugins/gratis-tables
-      - ../gratis-translate/:/app/public/wp-content/plugins/gratis-translate
+      - ../juslintek-theme:/app/public/wp-content/themes/juslintek
+      - ../juslintek-access-control/:/app/public/wp-content/plugins/juslintek-access-control
+      - ../juslintek-affiliate/:/app/public/wp-content/plugins/juslintek-affiliate
+      - ../juslintek-ai-assistant/:/app/public/wp-content/plugins/juslintek-ai-assistant
+      - ../juslintek-analytics/:/app/public/wp-content/plugins/juslintek-analytics
+      - ../juslintek-automation/:/app/public/wp-content/plugins/juslintek-automation
+      - ../juslintek-backup/:/app/public/wp-content/plugins/juslintek-backup
+      - ../juslintek-booking/:/app/public/wp-content/plugins/juslintek-booking
+      - ../juslintek-block-builder/:/app/public/wp-content/plugins/juslintek-block-builder
+      - ../juslintek-cache/:/app/public/wp-content/plugins/juslintek-cache
+      - ../juslintek-cdn/:/app/public/wp-content/plugins/juslintek-cdn
+      - ../juslintek-commerce/:/app/public/wp-content/plugins/juslintek-commerce
+      - ../juslintek-community/:/app/public/wp-content/plugins/juslintek-community
+      - ../juslintek-consent-privacy/:/app/public/wp-content/plugins/juslintek-consent-privacy
+      - ../juslintek-crm/:/app/public/wp-content/plugins/juslintek-crm
+      - ../juslintek-database-tools/:/app/public/wp-content/plugins/juslintek-database-tools
+      - ../juslintek-devtools/:/app/public/wp-content/plugins/juslintek-devtools
+      - ../juslintek-docs/:/app/public/wp-content/plugins/juslintek-docs
+      - ../juslintek-events/:/app/public/wp-content/plugins/juslintek-events
+      - ../juslintek-fleet-manager/:/app/public/wp-content/plugins/juslintek-fleet-manager
+      - ../juslintek-forms/:/app/public/wp-content/plugins/juslintek-forms
+      - ../juslintek-suite-hub/:/app/public/wp-content/plugins/juslintek-suite-hub
+      - ../juslintek-invoices/:/app/public/wp-content/plugins/juslintek-invoices
+      - ../juslintek-lms/:/app/public/wp-content/plugins/juslintek-lms
+      - ../juslintek-smtp-mail/:/app/public/wp-content/plugins/juslintek-smtp-mail
+      - ../juslintek-media-folders/:/app/public/wp-content/plugins/juslintek-media-folders
+      - ../juslintek-push-notifications/:/app/public/wp-content/plugins/juslintek-push-notifications
+      - ../juslintek-popups/:/app/public/wp-content/plugins/juslintek-popups
+      - ../juslintek-projects/:/app/public/wp-content/plugins/juslintek-projects
+      - ../juslintek-reviews/:/app/public/wp-content/plugins/juslintek-reviews
+      - ../juslintek-security/:/app/public/wp-content/plugins/juslintek-security
+      - ../juslintek-seo-toolkit/:/app/public/wp-content/plugins/juslintek-seo-toolkit
+      - ../juslintek-social-share/:/app/public/wp-content/plugins/juslintek-social-share
+      - ../juslintek-tables/:/app/public/wp-content/plugins/juslintek-tables
+      - ../juslintek-translate/:/app/public/wp-content/plugins/juslintek-translate
     restart: unless-stopped
 
 volumes:

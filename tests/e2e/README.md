@@ -1,6 +1,6 @@
-# Gratis E2E (Playwright)
+# Juslintek E2E (Playwright)
 
-Fast, headless, parallel end-to-end + smoke tests for the Gratis suite.
+Fast, headless, parallel end-to-end + smoke tests for the Juslintek WordPress suite.
 
 ## Run
 ```sh
@@ -12,7 +12,7 @@ ALLOW_DESTRUCTIVE=1 BASE_URL=http://localhost:8080 npm test   # include @destruc
 ```
 
 ## Env
-- `BASE_URL` — target site. Default: `https://gratis.superglobalsdevelopment.com`.
+- `BASE_URL` — target site. Default: `https://superglobalsdevelopment.com`.
 - `ALLOW_DESTRUCTIVE=1` — enable specs tagged `@destructive` (writes data) — **local only, never prod**.
 
 ## Conventions

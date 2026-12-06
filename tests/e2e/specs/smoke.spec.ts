@@ -2,21 +2,27 @@ import { test, expect } from '@playwright/test';
 
 // Core availability — non-destructive, safe against production.
 test.describe('smoke @smoke', () => {
-  test('home returns 200 with a GRATIS title', async ({ page }) => {
+  test('home returns 200 with a valid title', async ({ page }) => {
     const resp = await page.goto('/');
     expect(resp?.status()).toBe(200);
-    await expect(page).toHaveTitle(/GRATIS/i);
+    await expect(page).toHaveTitle(/Superglobals|Juslintek/i);
     await expect(page.locator('body')).toBeVisible();
   });
 
-  test('docs index loads', async ({ page }) => {
-    const resp = await page.goto('/docs/');
+  test('wordpress-plugins hub loads', async ({ page }) => {
+    const resp = await page.goto('/wordpress-plugins/');
     expect(resp?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Docs/i);
+    await expect(page.locator('h1')).toHaveCount(1);
+  });
+
+  test('docs index loads under /wordpress-plugins/docs/', async ({ page }) => {
+    const resp = await page.goto('/wordpress-plugins/docs/');
+    expect(resp?.status()).toBe(200);
+    await expect(page).toHaveTitle(/Docs|Documentation/i);
   });
 
   test('a plugin doc page renders with a heading', async ({ page }) => {
-    const resp = await page.goto('/docs/gratis-ai/');
+    const resp = await page.goto('/wordpress-plugins/docs/juslintek-ai-assistant/');
     expect(resp?.status()).toBe(200);
     await expect(page.locator('h1, h2').first()).toBeVisible();
   });

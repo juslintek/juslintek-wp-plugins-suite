@@ -13,7 +13,7 @@ test.describe('archives @archives', () => {
   }
 
   test('docs archive returns 200 (known public CPT)', async ({ request }) => {
-    const resp = await request.get('/docs/');
+    const resp = await request.get('/wordpress-plugins/docs/');
     expect(resp.status()).toBe(200);
   });
 });

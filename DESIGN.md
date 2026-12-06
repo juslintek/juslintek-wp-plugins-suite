@@ -1,14 +1,14 @@
-# DESIGN — architecture, workflows & tooling for the Gratis suite
+# DESIGN — architecture, workflows & tooling for the Juslintek suite
 
 Pair with `RULES.md` (hard rules) and `LESSONS.md` (retrospective).
 
 ## Architecture (one screen)
-- **~35 independent plugin repos** + `gratis-theme` (block theme) live under one
-  workspace. **`gratis-suite` is the META repo** (this one): cross-suite docs, `tools/`,
+- **~35 independent plugin repos** + `juslintek-theme` (block theme) live under one
+  workspace. **`juslintek-wp-plugins-suite` (`gratis-suite`) is the META repo**: cross-suite docs, `tools/`,
   `tests/e2e/`, `goals/`, `docs/`, and Docker/infra. The **workspace root is not a git
   repo** — each plugin and the suite are separate repos.
-- **Bundle is completely free** — no pricing page, no "Pro" tier, no locked features.
-- **Production landing:** https://gratis.superglobalsdevelopment.com — FrankenPHP
+- **Open-source GPL-2.0-or-later suite** — standalone plugins and block theme.
+- **Production landing:** https://superglobalsdevelopment.com/wordpress-plugins/ (WP root at https://superglobalsdevelopment.com/) — FrankenPHP
   (PHP 8.6; image supports PHP 8.5 & 8.6 via `PHP_VERSION`) + **SQLite** in a Docker
   container behind system **nginx** (TLS). WP core is baked into the image; plugins +
   theme are bind-mounted; SQLite DB + uploads in volumes.
@@ -19,7 +19,7 @@ Pair with `RULES.md` (hard rules) and `LESSONS.md` (retrospective).
 ## Tooling — what it is, when to use it, how
 ### `tools/verify.sh` — lint/verify gate (php -l + PHPCS)
 - **When:** before every commit; after any code change; inside the implement loop.
-- **How:** `tools/verify.sh` (changed repos) · `--all` · `gratis-security gratis-forms`
+- **How:** `tools/verify.sh` (changed repos) · `--all` · `juslintek-security juslintek-forms`
   (named). Exit nonzero on any failure.
 
 ### `tools/suite.sh` — multi-repo operations (34 plugins)
@@ -29,7 +29,7 @@ Pair with `RULES.md` (hard rules) and `LESSONS.md` (retrospective).
 ### `tools/feature-audit.sh` — advertised-claim extractor
 - **When:** auditing claim/code drift (start of a QA/competitive pass) before trusting a
   README.
-- **How:** `feature-audit.sh [gratis-x …]`. It **lists** claims; you verify them in `src/`.
+- **How:** `feature-audit.sh [juslintek-x …]`. It **lists** claims; you verify them in `src/`.
   (ceiling: extraction only — not a verifier.)
 
 ### Browser tooling — pick the fastest fit

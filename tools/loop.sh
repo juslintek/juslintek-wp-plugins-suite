@@ -33,7 +33,7 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 case "$TARGET" in
-  prod) BASE_URL=https://gratis.superglobalsdevelopment.com ;;
+  prod) BASE_URL=https://superglobalsdevelopment.com ;;
   local) BASE_URL=http://localhost:8080 ;;
   http://*|https://*) BASE_URL="$TARGET" ;;
   *) echo "bad --target: $TARGET (use local|prod|<url>)" >&2; exit 2 ;;

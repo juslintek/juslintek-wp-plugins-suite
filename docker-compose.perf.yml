@@ -13,14 +13,14 @@ services:
       SERVER_NAME: ":80"
     volumes:
       - wp_app:/app
-      # Gratis ecosystem mounts
-      - ../gratis-cache:/app/wp-content/plugins/gratis-cache
-      - ../gratis-builder:/app/wp-content/plugins/gratis-builder
-      - ../gratis-backup:/app/wp-content/plugins/gratis-backup
-      - ../gratis-db:/app/wp-content/plugins/gratis-db
-      - ../gratis-ai:/app/wp-content/plugins/gratis-ai
-      - ../gratis-fleet:/app/wp-content/plugins/gratis-fleet
-      - ../gratis-theme:/app/wp-content/themes/gratis-theme
+      # Plugin and theme mounts (updated to juslintek-* atomically by bin/rename-workspace-dirs.sh)
+      - ../juslintek-cache:/app/wp-content/plugins/juslintek-cache
+      - ../juslintek-block-builder:/app/wp-content/plugins/juslintek-block-builder
+      - ../juslintek-backup:/app/wp-content/plugins/juslintek-backup
+      - ../juslintek-database-tools:/app/wp-content/plugins/juslintek-database-tools
+      - ../juslintek-ai-assistant:/app/wp-content/plugins/juslintek-ai-assistant
+      - ../juslintek-fleet-manager:/app/wp-content/plugins/juslintek-fleet-manager
+      - ../juslintek-theme:/app/wp-content/themes/juslintek-theme
     depends_on:
       db:
         condition: service_healthy
@@ -63,12 +63,12 @@ services:
       WORDPRESS_DB_NAME: wordpress
     volumes:
       - wp_app:/var/www/html
-      - ../gratis-cache:/var/www/html/wp-content/plugins/gratis-cache
-      - ../gratis-builder:/var/www/html/wp-content/plugins/gratis-builder
-      - ../gratis-backup:/var/www/html/wp-content/plugins/gratis-backup
-      - ../gratis-db:/var/www/html/wp-content/plugins/gratis-db
-      - ../gratis-ai:/var/www/html/wp-content/plugins/gratis-ai
-      - ../gratis-theme:/var/www/html/wp-content/themes/gratis-theme
+      - ../juslintek-cache:/var/www/html/wp-content/plugins/juslintek-cache
+      - ../juslintek-block-builder:/var/www/html/wp-content/plugins/juslintek-block-builder
+      - ../juslintek-backup:/var/www/html/wp-content/plugins/juslintek-backup
+      - ../juslintek-database-tools:/var/www/html/wp-content/plugins/juslintek-database-tools
+      - ../juslintek-ai-assistant:/var/www/html/wp-content/plugins/juslintek-ai-assistant
+      - ../juslintek-theme:/var/www/html/wp-content/themes/juslintek-theme
     depends_on:
       db:
         condition: service_healthy

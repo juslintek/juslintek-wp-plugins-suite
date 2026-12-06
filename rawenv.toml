@@ -1,5 +1,5 @@
 [project]
-name = "gratis-suite"
+name = "juslintek-wp-plugins-suite"
 
 [runtimes]
 php = "8.5"

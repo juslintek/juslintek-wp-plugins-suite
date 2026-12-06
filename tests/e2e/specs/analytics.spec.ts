@@ -1,16 +1,16 @@
 import { test, expect } from '@playwright/test';
 
-// gratis-analytics — check for tracking script/beacon presence (non-destructive).
+// juslintek-analytics — check for tracking script/beacon presence (non-destructive).
 test.describe('analytics @analytics', () => {
-  test('gratis-analytics script or tracking endpoint is present', async ({ page }) => {
+  test('juslintek-analytics script or tracking endpoint is present', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const html = await page.content();
     const hasAnalytics =
-      html.includes('gratis-analytics') ||
-      html.includes('gratis_analytics') ||
-      html.includes('/wp-json/gratis-analytics/') ||
-      html.includes('ga-beacon');
-    test.skip(!hasAnalytics, 'No gratis-analytics script or tracking endpoint detected — plugin may not be active');
+      html.includes('juslintek-analytics') ||
+      html.includes('juslintek_analytics') ||
+      html.includes('/wp-json/juslintek-analytics/') ||
+      html.includes('jltek-beacon');
+    test.skip(!hasAnalytics, 'No juslintek-analytics script or tracking endpoint detected — plugin may not be active');
     expect(hasAnalytics).toBeTruthy();
   });
 
@@ -23,6 +23,6 @@ test.describe('analytics @analytics', () => {
       }
     });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    expect(thirdParty, 'gratis-analytics is privacy-first; no third-party trackers expected').toHaveLength(0);
+    expect(thirdParty, 'juslintek-analytics is privacy-first; no third-party trackers expected').toHaveLength(0);
   });
 });

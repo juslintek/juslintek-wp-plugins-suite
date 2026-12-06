@@ -201,36 +201,40 @@ finish() {
 run_wizard() {
 
 TOTAL_STAGES=2
-local zip_path="/Volumes/Projects/gratis/dist/gratis-theme-1.0.2.zip"
+local script_dir workspace zip_path
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+workspace="$(cd "$script_dir/../.." && pwd)"
+zip_path=$(ls -1t "$workspace"/dist/juslintek-theme-*.zip 2>/dev/null | head -n1 || true)
+[[ -n "$zip_path" ]] || zip_path="$workspace/dist/juslintek-theme-1.0.3.zip"
 
-banner "WordPress.org Theme Upload — GRATIS 1.0.2 (Ticket #301616)"
+banner "WordPress.org Theme Upload — Juslintek (Ticket #301616)"
 
-stage "Verify ZIP & upload GRATIS 1.0.2"
+stage "Verify ZIP & upload Juslintek theme"
 if [[ ! -s "$zip_path" ]]; then
-  warn "Missing $zip_path — rebuild it first with: bash /Volumes/Projects/gratis/bin/build-zips.sh gratis-theme"
+  warn "Missing $zip_path — rebuild it first with: bash $workspace/bin/build-zips.sh juslintek-theme"
   return 1
 fi
 local zip_bytes
 zip_bytes=$(wc -c < "$zip_path" | tr -d ' ')
-say "Archive ready: $zip_path (${zip_bytes} bytes, top-level gratis/ slug directory)"
+say "Archive ready: $zip_path (${zip_bytes} bytes, top-level juslintek/ slug directory)"
 if command -v wp >/dev/null 2>&1; then
-  note "Theme Check summary (run locally if a WP install is active: wp theme-check run gratis):"
-  wp theme-check run gratis 2>/dev/null || note "  Run 'wp theme-check run gratis' inside your local WordPress path to view live Theme Check output."
+  note "Theme Check summary (run locally if a WP install is active: wp theme-check run juslintek):"
+  wp theme-check run juslintek 2>/dev/null || note "  Run 'wp theme-check run juslintek' inside your local WordPress path to view live Theme Check output."
 else
-  note "Theme Check note: verify 'wp theme-check run gratis' reports 0 REQUIRED and 0 WARNING before upload."
+  note "Theme Check note: verify 'wp theme-check run juslintek' reports 0 REQUIRED and 0 WARNING before upload."
 fi
 open_url "https://wordpress.org/themes/upload/"
 step "Sign in to WordPress.org if prompted (and complete any 2FA/CAPTCHA)."
 step "Choose file: $zip_path"
-step "Confirm any upload checkboxes and click Upload to attach v1.0.2 to Ticket #301616."
+step "Confirm any upload checkboxes and click Upload to attach the Juslintek theme ZIP to Ticket #301616."
 pause "Press Enter once the upload completes and shows Automated Theme Scanning: Pass"
 
 stage "Confirm Ticket #301616 on Themes Trac"
 say "Verify the uploaded version and optionally post a reviewer summary note."
 open_url "https://themes.trac.wordpress.org/ticket/301616"
-step "Confirm the ticket summary shows: THEME: GRATIS – 1.0.2"
-step "Optional reviewer note — Live Demo: https://gratis.superglobalsdevelopment.com/demo/gratis-theme/"
-step "Optional reviewer note — Docs: https://gratis.superglobalsdevelopment.com/docs/gratis-theme/"
+step "Confirm the ticket summary shows: THEME: Juslintek"
+step "Optional reviewer note — Live Demo: https://superglobalsdevelopment.com/wordpress-plugins/demo/juslintek-theme/"
+step "Optional reviewer note — Docs: https://superglobalsdevelopment.com/wordpress-plugins/docs/juslintek-theme/"
 pause "Press Enter once you have confirmed Ticket #301616"
 # ──────────────────────────────────────────────────────────────────────────
 

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// gratis-seo — metadata + structured data on the homepage.
+// juslintek-seo-toolkit — metadata + structured data on the homepage.
 test.describe('seo @seo', () => {
   test('home has non-empty title, meta description, self-canonical', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -29,7 +29,7 @@ test.describe('seo @seo', () => {
     expect((await ogt.first().getAttribute('content'))?.trim()).toBeTruthy();
   });
 
-  // F-04: duplicate og:title tags on the homepage (theme + gratis-seo both emit). Should be exactly one.
+  // F-04: duplicate og:title tags on the homepage (theme + juslintek-seo-toolkit both emit). Should be exactly one.
   test('Open Graph title is not duplicated [F-04]', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     expect(await page.locator('meta[property="og:title"]').count()).toBe(1);

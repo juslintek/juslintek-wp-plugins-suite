@@ -1,16 +1,16 @@
 import { test, expect } from '@playwright/test';
 
-// Docs (gratis-docs) — the public knowledge base built from gratis_doc CPT.
+// Docs (juslintek-docs) — public knowledge base built from jltek_doc CPT.
 test.describe('content / docs @content', () => {
   test('docs index links to many plugin docs', async ({ page }) => {
-    await page.goto('/docs/');
-    const links = page.locator('a[href*="/docs/"]');
+    await page.goto('/wordpress-plugins/docs/');
+    const links = page.locator('a[href*="/wordpress-plugins/docs/"]');
     expect(await links.count()).toBeGreaterThan(10);
   });
 
   test('sampled doc pages return 200 with a heading', async ({ page, request }) => {
-    await page.goto('/docs/');
-    const hrefs = await page.locator('a[href*="/docs/"]').evaluateAll((els) =>
+    await page.goto('/wordpress-plugins/docs/');
+    const hrefs = await page.locator('a[href*="/wordpress-plugins/docs/"]').evaluateAll((els) =>
       els
         .map((e) => (e as HTMLAnchorElement).href)
         .filter((h) => !/\/docs\/(feed|page|category|tag)\b/.test(h))

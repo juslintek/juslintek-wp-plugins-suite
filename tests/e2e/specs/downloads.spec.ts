@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-// Verifies the public /downloads/ catalog, direct ZIP delivery, /features/ catalog,
+// Verifies /wordpress-plugins/downloads/ catalog, direct ZIP delivery, /wordpress-plugins/features/,
 // and that footer/sections are never stuck invisible (opacity: 0) on tall pages.
 test.describe('downloads catalog and visual visibility @downloads', () => {
-  test('/downloads/ lists all 34 ZIP archives and serves valid ZIP files', async ({ page, request }) => {
-    const res = await page.goto('/downloads/', { waitUntil: 'domcontentloaded' });
+  test('/wordpress-plugins/downloads/ lists all 34 ZIP archives and serves valid ZIP files', async ({ page, request }) => {
+    const res = await page.goto('/wordpress-plugins/downloads/', { waitUntil: 'domcontentloaded' });
     expect(res?.status()).toBe(200);
-    await expect(page.locator('h1')).toContainText(/Download Gratis Suite/i);
+    await expect(page.locator('h1')).toContainText(/Download|Juslintek/i);
 
     const zipHrefs = await page.locator('a[href$=".zip"]').evaluateAll((els) =>
       Array.from(new Set(els.map((a) => (a as HTMLAnchorElement).getAttribute('href') || '')))
@@ -15,7 +15,7 @@ test.describe('downloads catalog and visual visibility @downloads', () => {
 
     // Spot-check 3 archives (plugin, multi-version plugin, theme) for HTTP 200 + PK ZIP header.
     const samples = zipHrefs.filter((h) =>
-      /gratis-(cache|seo|theme)-.*\.zip$/.test(h)
+      /juslintek-(cache|seo-toolkit|theme)-.*\.zip$/.test(h)
     );
     expect(samples.length).toBe(3);
     for (const href of samples) {
@@ -28,15 +28,15 @@ test.describe('downloads catalog and visual visibility @downloads', () => {
     }
   });
 
-  test('/features/ renders all 33 plugins without broken /pricing/ links', async ({ page }) => {
-    const res = await page.goto('/features/', { waitUntil: 'domcontentloaded' });
+  test('/wordpress-plugins/features/ renders all 33 plugins without broken /pricing/ links', async ({ page }) => {
+    const res = await page.goto('/wordpress-plugins/features/', { waitUntil: 'domcontentloaded' });
     expect(res?.status()).toBe(200);
     expect(await page.locator('a[href*="/pricing/"]').count()).toBe(0);
-    expect(await page.locator('.gratis-catalog-card').count()).toBeGreaterThanOrEqual(34);
+    expect(await page.locator('.juslintek-catalog-card').count()).toBeGreaterThanOrEqual(34);
   });
 
-  test('footer and blog article cards are visible (not stuck at opacity 0)', async ({ page }) => {
-    for (const path of ['/', '/blog/', '/reviews/', '/downloads/']) {
+  test('footer and article cards are visible (not stuck at opacity 0)', async ({ page }) => {
+    for (const path of ['/', '/wordpress-plugins/', '/wordpress-plugins/reviews/', '/wordpress-plugins/downloads/']) {
       await page.goto(path, { waitUntil: 'networkidle' });
       const footerOpacity = await page.locator('footer').first().evaluate((el) =>
         parseFloat(getComputedStyle(el).opacity)

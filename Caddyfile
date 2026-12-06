@@ -1,6 +1,10 @@
 {
 	auto_https off
 	frankenphp
+	servers {
+		trusted_proxies static 127.0.0.1/32 172.16.0.0/12
+		client_ip_headers X-Forwarded-For X-Real-IP
+	}
 }
 
 :80 {
@@ -13,6 +17,21 @@
 	@dotfiles {
 		path_regexp (^|/)\.
 		not path /.well-known/*
+	}
+
+	# Old top-level docs path -> docs archive under the hub.
+	redir /docs /wordpress-plugins/docs/ permanent
+	redir /docs/ /wordpress-plugins/docs/ permanent
+	@docs_sub path /docs/*
+	redir @docs_sub /wordpress-plugins{uri} permanent
+
+	# Plugin ZIPs are plain files; /wordpress-plugins/downloads/ itself stays in WordPress.
+	@dl_zip path_regexp dl ^/wordpress-plugins/downloads/([A-Za-z0-9._-]+\.zip)$
+	handle @dl_zip {
+		root * /app/public/wp-content/uploads/juslintek-downloads
+		rewrite * /{re.dl.1}
+		header Content-Disposition attachment
+		file_server
 	}
 
 	handle @blocked_paths {

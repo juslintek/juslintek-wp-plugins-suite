@@ -1,202 +1,106 @@
-# Gratis — Free WordPress Performance & Builder Suite
+# Juslintek — WordPress Plugin & Block Theme Suite
 
-> Everything premium plugins charge for. Forever free. 36 repos. 30+ plugins. $5,000+/yr saved per site.
+33 standalone GPL-2.0-or-later WordPress plugins, `juslintek-docs`, and the `juslintek-theme` (`Juslintek`) FSE block theme.
 
-## 🗺️ Complete Plugin Registry
+## Plugin Registry
 
 ### Core (Performance & Infrastructure)
 
-| Plugin | Purpose | Replaces | Savings |
-|--------|---------|----------|---------|
-| [gratis-cache](https://github.com/juslintek/gratis-cache) | Page cache, Redis object cache, critical CSS, DB optimizer, image optimization, minification, heartbeat control, login protection, redirects, search index, horizontal scaling | WP Rocket + WP-Optimize + Perfmatters | $180/yr |
-| [gratis-backup](https://github.com/juslintek/gratis-backup) | Stream-first backups, scheduled, rotation, pre-update snapshots | UpdraftPlus Pro | $70/yr |
-| [gratis-security](https://github.com/juslintek/gratis-security) | WAF rules, malware file scanner, TOTP 2FA | Wordfence | $119/yr |
-| [gratis-mail](https://github.com/juslintek/gratis-mail) | SMTP configuration, email logs, test/stats CLI | WP Mail SMTP | $49/yr |
-| [gratis-cdn](https://github.com/juslintek/gratis-cdn) | Asset fingerprinting, CDN domain rewrite, preconnect hints | CDN plugins | $120/yr |
-| [gratis-db](https://github.com/juslintek/gratis-db) | SQLite mode, compatibility scanner, migration planner | — | — |
-| [gratis-devtools](https://github.com/juslintek/gratis-devtools) | Staging environments, database migrations | WP Engine/Kinsta | $240/yr |
+| Plugin | Purpose |
+|--------|---------|
+| [juslintek-cache](https://github.com/juslintek/juslintek-cache) | Page cache, Redis object cache, critical CSS, DB optimizer, image optimization, minification, heartbeat control, login protection, redirects, search index |
+| [juslintek-backup](https://github.com/juslintek/juslintek-backup) | Stream-first backups, scheduled backups, rotation, pre-update snapshots, SQLite + MariaDB support |
+| [juslintek-security](https://github.com/juslintek/juslintek-security) | WAF rules, file integrity monitor, malware scanner, TOTP 2FA |
+| [juslintek-smtp-mail](https://github.com/juslintek/juslintek-smtp-mail) | SMTP configuration, encrypted credentials, email logs, test/stats CLI |
+| [juslintek-cdn](https://github.com/juslintek/juslintek-cdn) | Asset fingerprinting, CDN domain rewrite, preconnect hints, cache purge webhooks |
+| [juslintek-database-tools](https://github.com/juslintek/juslintek-database-tools) | SQLite compatibility scanner, table optimization, migration planner |
+| [juslintek-devtools](https://github.com/juslintek/juslintek-devtools) | Staging environments and safe schema utilities |
 
 ### Theme & Builder
 
-| Plugin | Purpose | Replaces | Savings |
-|--------|---------|----------|---------|
-| [gratis-theme](https://github.com/juslintek/gratis-theme) | FSE block theme, 35+ patterns, dark mode, WooCommerce templates | Kadence Pro | $149/yr |
-| [gratis-builder](https://github.com/juslintek/gratis-builder) | AI REST API, pattern management, directory/marketplace features | Spectra Pro + Directory themes | $128/yr |
+| Plugin | Purpose |
+|--------|---------|
+| [juslintek-theme](https://github.com/juslintek/juslintek-theme) | FSE block theme (`Juslintek`), 35+ patterns, dark mode, WooCommerce templates |
+| [juslintek-block-builder](https://github.com/juslintek/juslintek-block-builder) | AI REST API, pattern management, directory listings |
 
 ### Marketing & SEO
 
-| Plugin | Purpose | Replaces | Savings |
-|--------|---------|----------|---------|
-| [gratis-seo](https://github.com/juslintek/gratis-seo) | Meta tags, Open Graph, canonical, sitemap, Schema.org JSON-LD | Yoast/RankMath Pro | $99/yr |
-| [gratis-analytics](https://github.com/juslintek/gratis-analytics) | Privacy-first analytics, SQLite storage, no cookies, GDPR compliant | MonsterInsights + GA | $99/yr |
-| [gratis-crm](https://github.com/juslintek/gratis-crm) | Contact management, tags, email campaigns | FluentCRM + Mailchimp | $259/yr |
-| [gratis-popup](https://github.com/juslintek/gratis-popup) | Exit intent, scroll, timed popups + slide-ins | OptinMonster | $108/yr |
-| [gratis-social](https://github.com/juslintek/gratis-social) | Share buttons (X, LinkedIn, Facebook, email) | Social Warfare | $29/yr |
-| [gratis-notify](https://github.com/juslintek/gratis-notify) | Self-hosted push notifications | OneSignal/PushEngage | $108/yr |
-| [gratis-affiliate](https://github.com/juslintek/gratis-affiliate) | Referral tracking, commissions, payouts | AffiliateWP | $299/yr |
+| Plugin | Purpose |
+|--------|---------|
+| [juslintek-seo-toolkit](https://github.com/juslintek/juslintek-seo-toolkit) | Meta tags, Open Graph, canonical, sitemap, breadcrumbs, Schema.org JSON-LD |
+| [juslintek-analytics](https://github.com/juslintek/juslintek-analytics) | Privacy-first analytics, cookie-free hashing, DNT support, retention pruning |
+| [juslintek-crm](https://github.com/juslintek/juslintek-crm) | Contact management, tags, email campaigns, signed unsubscribe tokens |
+| [juslintek-popups](https://github.com/juslintek/juslintek-popups) | Exit intent, scroll, timed popups + accessible slide-ins |
+| [juslintek-social-share](https://github.com/juslintek/juslintek-social-share) | Zero-tracking share buttons (inline, floating, shortcode) |
+| [juslintek-push-notifications](https://github.com/juslintek/juslintek-push-notifications) | Self-hosted push notifications and browser subscription endpoints |
+| [juslintek-affiliate](https://github.com/juslintek/juslintek-affiliate) | Referral tracking, commissions, payout management |
 
 ### Content & Media
 
-| Plugin | Purpose | Replaces | Savings |
-|--------|---------|----------|---------|
-| [gratis-forms](https://github.com/juslintek/gratis-forms) | Form builder, conditional logic, Stripe payments, entries | WPForms + Gravity Forms | $259/yr |
-| [gratis-media](https://github.com/juslintek/gratis-media) | Folder organization, bulk operations, gallery | FileBird + Envira Gallery | $88/yr |
-| [gratis-tables](https://github.com/juslintek/gratis-tables) | Sortable/searchable data tables, CSV import | TablePress Pro | $49/yr |
-| [gratis-reviews](https://github.com/juslintek/gratis-reviews) | Star ratings, testimonials, Schema.org markup | WP Review Pro | $67/yr |
-| [gratis-learn](https://github.com/juslintek/gratis-learn) | LMS: courses, lessons, quizzes, progress tracking | LearnDash | $199/yr |
-| [gratis-events](https://github.com/juslintek/gratis-events) | Event management, calendar, RSVP, iCal export | The Events Calendar Pro | $99/yr |
-| [gratis-translate](https://github.com/juslintek/gratis-translate) | Multilingual content, hreflang, language switcher | WPML/Polylang Pro | $99/yr |
+| Plugin | Purpose |
+|--------|---------|
+| [juslintek-forms](https://github.com/juslintek/juslintek-forms) | Form builder, conditional logic, submissions table, fresh-nonce REST refresh, CSV export |
+| [juslintek-media-folders](https://github.com/juslintek/juslintek-media-folders) | Folder organization, bulk operations, gallery shortcode |
+| [juslintek-tables](https://github.com/juslintek/juslintek-tables) | Sortable/searchable data tables, CSV import |
+| [juslintek-reviews](https://github.com/juslintek/juslintek-reviews) | Star ratings, testimonials, Schema.org AggregateRating markup |
+| [juslintek-lms](https://github.com/juslintek/juslintek-lms) | LMS: courses, lessons, quizzes, progress tracking |
+| [juslintek-events](https://github.com/juslintek/juslintek-events) | Event management, calendar, RSVP, iCal export |
+| [juslintek-translate](https://github.com/juslintek/juslintek-translate) | Multilingual content linking, hreflang tags, language switcher |
 
 ### Commerce & Business
 
-| Plugin | Purpose | Replaces | Savings |
-|--------|---------|----------|---------|
-| [gratis-commerce](https://github.com/juslintek/gratis-commerce) | Lightweight ecommerce, Stripe Checkout, digital downloads | WooCommerce (lighter) | Free |
-| [gratis-invoice](https://github.com/juslintek/gratis-invoice) | Invoicing, estimates, PDF generation, recurring | Sprout Invoices | $199/yr |
-| [gratis-booking](https://github.com/juslintek/gratis-booking) | Appointment scheduling, calendar, availability | Amelia/Bookly | $89/yr |
+| Plugin | Purpose |
+|--------|---------|
+| [juslintek-commerce](https://github.com/juslintek/juslintek-commerce) | Lightweight ecommerce, Stripe Checkout, digital downloads, WooCommerce helpers |
+| [juslintek-invoices](https://github.com/juslintek/juslintek-invoices) | Invoicing, estimates, printable HTML output, multi-currency settings |
+| [juslintek-booking](https://github.com/juslintek/juslintek-booking) | Appointment scheduling, business hours, slot validation |
 
 ### Management & Automation
 
-| Plugin | Purpose | Replaces | Savings |
-|--------|---------|----------|---------|
-| [gratis-fleet](https://github.com/juslintek/gratis-fleet) | Multi-site management, uptime, security scan, SEO audit, broken links, webhooks | ManageWP + MainWP | $240/yr |
-| [gratis-automation](https://github.com/juslintek/gratis-automation) | Workflow automation: triggers → actions (email, webhook, cache, posts) | Zapier/Make | $240/yr |
-| [gratis-project](https://github.com/juslintek/gratis-project) | Project management, tasks, Kanban statuses | Trello/Asana | $120/yr |
+| Plugin | Purpose |
+|--------|---------|
+| [juslintek-fleet-manager](https://github.com/juslintek/juslintek-fleet-manager) | Multi-site management, uptime, security scan, SEO audit, broken links, webhooks |
+| [juslintek-automation](https://github.com/juslintek/juslintek-automation) | Workflow automation: triggers -> actions (email, webhook, cache, posts) |
+| [juslintek-projects](https://github.com/juslintek/juslintek-projects) | Project management, tasks, Kanban statuses |
 
 ### Access & Compliance
 
-| Plugin | Purpose | Replaces | Savings |
-|--------|---------|----------|---------|
-| [gratis-access](https://github.com/juslintek/gratis-access) | Membership levels, content restriction, drip content | MemberPress | $179/yr |
-| [gratis-comply](https://github.com/juslintek/gratis-comply) | GDPR cookie consent, data requests, consent logging | Complianz | $149/yr |
+| Plugin | Purpose |
+|--------|---------|
+| [juslintek-access-control](https://github.com/juslintek/juslintek-access-control) | Membership levels, content restriction, drip content |
+| [juslintek-consent-privacy](https://github.com/juslintek/juslintek-consent-privacy) | Cookie consent banner, Google Consent Mode v2, script gating, consent log |
 
 ### AI & Community
 
-| Plugin | Purpose | Replaces | Savings |
-|--------|---------|----------|---------|
-| [gratis-ai](https://github.com/juslintek/gratis-ai) | BYOM AI, WP 7.0 Abilities API, content generation, SEO analysis | Jetpack AI | $300/yr |
-| [gratis-community](https://github.com/juslintek/gratis-community) | User profiles, activity feed, messaging, groups | BuddyPress/PeepSo | $299/yr |
+| Plugin | Purpose |
+|--------|---------|
+| [juslintek-ai-assistant](https://github.com/juslintek/juslintek-ai-assistant) | BYOM AI, WP 7.0 Abilities API, content generation, SEO analysis |
+| [juslintek-community](https://github.com/juslintek/juslintek-community) | User profiles, activity feed, messaging, groups |
 
-### Meta
+### Meta & Internal
 
 | Plugin | Purpose |
 |--------|---------|
-| [gratis-installer](https://github.com/juslintek/gratis-installer) | One-click install of entire suite |
-| [gratis-suite](https://github.com/juslintek/gratis-suite) | This repo — docs, Docker environment, coordination |
-| [gratis](https://github.com/juslintek/gratis) | Parent theme (public) |
+| [juslintek-suite-hub](https://github.com/juslintek/juslintek-suite-hub) | Internal suite activation and registry helper (GitHub/direct only) |
+| [juslintek-docs](https://github.com/juslintek/juslintek-docs) | Documentation CPT (`jltek_doc`) and shortcodes |
+| [juslintek-wp-plugins-suite](https://github.com/juslintek/juslintek-wp-plugins-suite) | This meta repo — docs, Docker environment, tooling, E2E suite |
 
----
-
-## 📊 Performance
-
-```
-27 plugins active simultaneously:
-  Average response: 15ms
-  Minimum response: 9ms
-  Maximum response: 43ms
-```
-
-## 💰 Total Savings
-
-| Sites | Annual Savings |
-|-------|---------------|
-| 1 site | $5,000+ |
-| 10 sites | $50,000+ |
-| 50 sites (agency) | $250,000+ |
-
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
-# Install the core suite
-wp plugin install gratis-cache --activate
-wp theme activate gratis-theme
-wp gratis-cache dropin install
-wp gratis-cache status
-
-# Or use the installer
-wp plugin activate gratis-installer
-wp gratis-install all
+wp plugin activate juslintek-cache juslintek-security juslintek-seo-toolkit
+wp theme activate juslintek-theme
+wp juslintek-cache status
 ```
 
-## 🛠️ WP-CLI Commands (90+)
+## Architecture
+
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for technical details and [WP-CLI.md](./WP-CLI.md) for command reference.
+
+## Local Development
 
 ```bash
-# Performance
-wp gratis-cache status|bench|purge|purge-url|debug-url|scan-files|history
-wp gratis-cache dropin install|remove|status
-wp gratis-cache critical-css|optimize-db|optimize-images|warmup|redirect
-
-# Backups
-wp gratis-backup run|list|status
-
-# Security
-wp gratis-security scan|blocks|2fa-setup
-wp gratis-fleet security|seo|uptime|broken-links
-
-# Fleet Management
-wp gratis-fleet add|list|status|update-all|purge-all|key
-
-# AI
-wp gratis-ai status|ask|configure|analyze|generate-post|generate-pattern|rewrite
-
-# Content
-wp gratis-forms list|export
-wp gratis-tables list|import
-wp gratis-learn courses|progress
-wp gratis-events list|ical
-wp gratis-booking appointments|services
-
-# Business
-wp gratis-commerce products|orders
-wp gratis-invoice list|create|send
-wp gratis-affiliate list|create
-wp gratis-crm contacts|send-campaign
-
-# Analytics & SEO
-wp gratis-analytics stats|top-pages
-wp gratis-seo audit|sitemap
-
-# Automation
-wp gratis-auto list|run|add
-
-# DevTools
-wp gratis-dev staging-create|staging-delete|staging-list
-wp gratis-dev migrate|rollback|migrate-status|migrate-create
-
-# Other
-wp gratis-media organize|cleanup
-wp gratis-popup list|create
-wp gratis-community activity|groups|message
-wp gratis-cdn setup|stats|disable
-wp gratis-mail log|test|configure|stats
-wp gratis-translate languages|link
-wp gratis-access grant|users
-wp gratis-project tasks|add
-wp gratis-db status|scan|plan
-wp gratis-install all|status
-```
-
-## 🏗️ Architecture
-
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for technical details.
-
-## 🎯 Principles
-
-1. **Free by default** — Nothing useful is locked behind a paywall
-2. **Zero external dependencies** — Pure PHP, no Composer, no npm build steps
-3. **WordPress-native** — CPTs, taxonomies, meta, REST API, block editor
-4. **WP-CLI first** — Every feature accessible via command line
-5. **Lightweight** — Each plugin <500KB, 15ms response with all active
-6. **Interoperable** — Plugins enhance each other when co-active
-7. **SQLite compatible** — All plugins work with gratis-db SQLite mode
-8. **Horizontally scalable** — Redis sessions, S3 offloading, health endpoints
-9. **WordPress 7.0 ready** — Abilities API integration for AI agents
-10. **Non-invasive** — No nag screens, no tracking, no "Pro" version
-
-## 📋 Local Development
-
-```bash
-cd gratis-suite
+cd gratis-suite   # (or juslintek-wp-plugins-suite after directory rename)
 ./setup.sh
 # Site: http://localhost:8080
 # Admin: http://localhost:8080/wp-admin (admin/admin)
@@ -204,8 +108,4 @@ cd gratis-suite
 
 ## License
 
-Individual repositories are GPL-2.0-or-later.
-
----
-
-*"I built this to give everyone powerful WordPress tools for free. Some optional hosted services cost real server resources, so those have a small price to cover infrastructure and support future maintenance."*
+Individual repositories are licensed under GPL-2.0-or-later.
