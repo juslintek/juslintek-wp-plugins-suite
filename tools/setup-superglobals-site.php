@@ -418,19 +418,28 @@ function sg_rewrite(string $c): string {
 	$c = str_replace([
 		'a free, open-source WordPress plugin suite that replaces over $3,000/year worth of premium plugins with production-quality, GPL-licensed alternatives',
 		'replaces $3,000+/year in premium subscriptions with 33 free, open-source plugins',
+		'33 free plugins replacing $3,000+/year in premium subscriptions',
 		'Theme + 33 free plugins',
 		'<span class="juslintek-bell-icon" aria-hidden="true">🔔</span>',
-		'>Juslintek Installer<',
-		'>Juslintek SEO<',
+		'Juslintek Installer',
 	], [
 		'an open-source WordPress plugin suite of production-quality, GPL-licensed plugins',
 		'is made up of 33 open-source plugins',
+		'33 open-source plugins in one unified suite',
 		'Theme + 33 plugins',
 		// inline SVG: the emoji would otherwise be swapped for an external s.w.org image
 		'<span class="juslintek-bell-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>',
-		'>Juslintek Suite Hub<',
-		'>Juslintek SEO Toolkit<',
+		'Juslintek Suite Hub',
 	], $c);
+	$c = preg_replace('/\bJuslintek SEO(?!\s+Toolkit)\b/', 'Juslintek SEO Toolkit', $c);
+	if (!empty($SG['zips']['theme']) && preg_match('/-(\d+\.\d+\.\d+)\.zip$/', $SG['zips']['theme'], $tm)) {
+		$tv = $tm[1];
+		$c  = str_replace(
+			['(v1.0.2)', 'Block Theme · v1.0.2', 'Download Theme ZIP (v1.0.2)', 'Activate Juslintek Theme (1.0.2)', 'Download the v1.0.2 ', 'version <code>1.0.2</code>', 'juslintek-1.0.2.zip'],
+			["(v$tv)", "Block Theme · v$tv", "Download Theme ZIP (v$tv)", "Activate Juslintek Theme ($tv)", "Download the v$tv ", "version <code>$tv</code>", $SG['zips']['theme']],
+			$c
+		);
+	}
 	// brand copy (case-sensitive, so lowercase code identifiers stay untouched)
 	$c = preg_replace('/\bGRATIS\b/', 'Juslintek', $c);
 	$c = preg_replace('/\bGratis Suite\b/', 'Juslintek', $c);
